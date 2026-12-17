@@ -3,7 +3,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/review" && request.method === "POST") {
       const { notes } = await request.json();
-      const response = await fetch("https://groq.com", {
+      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${env.GROQ_API_KEY}`,
