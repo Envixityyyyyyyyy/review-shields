@@ -3,7 +3,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/review" && request.method === "POST") {
       try {
-        if (!env.GROQ_API_KEY) {
+        const key = (env.GROQ_API_KEY || "").trim();
+        if (!key) {
           return new Response(JSON.stringify({ review: "Error: GROQ_API_KEY missing" }), {
             headers: { "Content-Type": "application/json" }
           });
@@ -13,7 +14,7 @@ export default {
         const response = await fetch(`https://${host}/openai/v1/chat/completions`, {
           method: "POST",
           headers: {
-            "Authorization": `Bearer ${env.GROQ_API_KEY}`,
+            "Authorization": `Bearer ${key}`,
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
