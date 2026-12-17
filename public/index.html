@@ -16,7 +16,7 @@
 </head>
 <body>
   <div class="card">
-    <h2>How was your experience today?</h2>
+    <h2 id="bizTitle">How was your experience today?</h2>
     <div class="stars">
       <button onclick="selectRating(1)">⭐</button>
       <button onclick="selectRating(2)">⭐</button>
@@ -41,12 +41,23 @@
       <input id="contact" placeholder="Your phone or email (optional)" />
       <button class="btn" onclick="sendPrivate()">Send Private Feedback</button>
       <p id="sentMsg" class="hidden" style="color: green; font-weight: 600;">Sent directly to the owner—thank you!</p>
-      <a class="small-link" href="https://google.com" target="_blank">Prefer to leave a public review on Google?</a>
+      <a id="fallbackLink" class="small-link" href="#" target="_blank">Prefer to leave a public review on Google?</a>
     </div>
   </div>
 
   <script>
-    const GOOGLE_REVIEW_URL = "https://google.com";
+    const DEFAULT_PLACE_ID = "ChIJN8vryiAPU4cRKp6QjCy-Pq8";
+    const params = new URLSearchParams(window.location.search);
+    const bizName = params.get("name");
+    const placeId = params.get("placeid") || DEFAULT_PLACE_ID;
+
+    if (bizName) {
+      document.getElementById("bizTitle").textContent = `How was your visit to ${bizName}?`;
+      document.title = `Review ${bizName}`;
+    }
+
+    const GOOGLE_REVIEW_URL = "https://google.com" + encodeURIComponent(placeId);
+    document.getElementById("fallbackLink").href = GOOGLE_REVIEW_URL;
 
     function selectRating(stars) {
       document.getElementById("happyBox").classList.toggle("hidden", stars < 4);
@@ -62,7 +73,7 @@
       const res = await fetch("/api/review", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ notes })
+        body: JSON.stringify({ notes: bizName ? `${bizName}: ${notes}` : notes })
       });
       const data = await res.json();
       out.value = data.review;
