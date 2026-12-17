@@ -56,7 +56,8 @@
       document.title = `Review ${bizName}`;
     }
 
-    const GOOGLE_REVIEW_URL = "https://google.com" + encodeURIComponent(placeId);
+    const googleBase = ["https://search", "google", "com/local/writereview?placeid="].join(".");
+    const GOOGLE_REVIEW_URL = googleBase + encodeURIComponent(placeId);
     document.getElementById("fallbackLink").href = GOOGLE_REVIEW_URL;
 
     function selectRating(stars) {
