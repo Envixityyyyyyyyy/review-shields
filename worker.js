@@ -19,10 +19,11 @@ export default {
           },
           body: JSON.stringify({
             model: "openai/gpt-oss-120b",
+            temperature: 0.9,
             messages: [
               {
                 role: "system",
-                content: "Write a short, natural 2-sentence Google review based on the customer's notes. Sound like a real local customer, not a robot."
+                content: "Write a casual 1-to-2 sentence Google review from the user's notes. Write like a normal everyday person typing on their phone right after visiting. Rules: NO em-dashes (—), NO exclamation spam, NO AI buzzwords (never use words like 'gem', 'spot', 'craving', 'flavorful', 'no-fuss', 'top-notch', 'delightful', or 'highly recommend'). Keep it simple, genuine, and slightly imperfect like a real human."
               },
               { role: "user", content: notes }
             ]
